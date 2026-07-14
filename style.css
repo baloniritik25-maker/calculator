@@ -1,0 +1,20 @@
+.calc
+{
+    display: flex;
+    flex-direction: column;
+    width: 250px;
+    height: 250px;
+    justify-content: space-between;
+    font-size: 45px;
+}
+
+._789, ._456 , ._123 , ._0{
+    display: flex;
+    justify-content:space-between;
+     
+     
+}
+button
+{
+    display: block;
+}
