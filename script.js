@@ -1,4 +1,4 @@
-console.log("hi");
+ 
 
 function add(a, b) {
     return a + b;
@@ -35,20 +35,68 @@ function operate(num1, operator, num2) {
     }
 }
 
-let num1;
-const ref_num = document.querySelectorAll(".num");
-ref_num.forEach(num => {
-    num.addEventListener("click", (e) => {
-        num1 = e.target.textContent;
-        console.log(num1);
-        shw_num(num1);
-    });
-});
+ 
+const number = document.querySelectorAll(".num");
 
+const calculator = document.querySelector(".calc");
+const operator = document.querySelectorAll(".operator");
+const func = document.querySelectorAll(".func");
+const show = document.querySelector(".show");
 
-function shw_num(num1)
+ 
+let num1='';
+let num2='';
+let opp='';
+
+function num1_input(num)
 {
-    const show = document.querySelector(".show");
-    show.textContent=num1;
-    ;
+num1+=num;
+show.textContent = num1;
+console.log(num1);
+
 }
+
+function num2_input(num)
+{
+    num2 +=num;
+    show.textContent += num;
+    console.log(num2);
+     
+}
+
+function opp_input(operator)
+{
+    opp=operator;
+    show.textContent+=opp;
+}
+
+
+
+ 
+   operator.forEach((opp)=>{opp.addEventListener("click",(e)=>{
+       let operator = e.target.textContent;
+       opp_input(operator);
+    })
+    
+})
+number.forEach((num)=>{ num.addEventListener("click",(e)=>{
+    let n = e.target.textContent;
+    if(opp === ''){num1_input(n)}
+    else{ num2_input(n)}
+})
+
+})
+
+
+ 
+ 
+ 
+
+
+
+    
+
+ 
+
+
+ 
